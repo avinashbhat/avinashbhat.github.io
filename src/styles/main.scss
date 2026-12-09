@@ -7,12 +7,12 @@
 	--color-text: #111111;
 	--color-text-secondary: #444444;
 	--color-text-muted: #6B6B6B;
-	--color-bg: #FFFFFF;
+	--color-bg: #F8FDFC; // Pantone 14-4812 Aqua Splash, tinted ~7% over white
 	--color-border: #E6E6E6;
 	--color-border-dark: #CCCCCC;
 	--color-link: #111111;
-	--color-link-hover: #C2410C;
-	--color-link-underline: #F0B48F;
+	--color-link-hover: #0F766E;
+	--color-link-underline: #99D6CE;
 
 	// Background overlays
 	--overlay-hover: rgba(0, 0, 0, 0.03);
@@ -32,7 +32,7 @@
 	--color-code-text: var(--color-text);
 
 	// Accent colors
-	--color-accent-blue: #C2410C;
+	--color-accent-blue: #0F766E;
 	--color-accent-gold: #ffd700;
 	--color-accent-gold-light: #ffed4e;
 	--color-accent-gold-dark: #6b5400;
@@ -126,20 +126,26 @@ html.dark-theme {
 // Base Styles
 // ========================================
 
-// Noto Sans (SIL OFL), self-hosted so every platform gets the same face.
+// EB Garamond (SIL OFL), self-hosted so every platform gets the same face.
 @each $weight, $style in (400, normal), (400, italic), (500, normal), (600, normal), (600, italic) {
 	@font-face {
-		font-family: "Noto Sans";
-		src: url("/fonts/noto-sans-latin-#{$weight}-#{$style}.woff2") format("woff2");
+		font-family: "EB Garamond";
+		src: url("/fonts/eb-garamond-latin-#{$weight}-#{$style}.woff2") format("woff2");
 		font-weight: $weight;
 		font-style: $style;
 		font-display: swap;
 	}
 }
 
+// Root scale: every size and --space-* token is rem, so one shrink here reduces
+// both font size and spacing across the site. 87.5% = 14px base.
+html {
+	font-size: 84%;
+}
+
 body {
 	// One family across the whole site.
-	font-family: Georgia, "Times New Roman", serif;
+	font-family: "EB Garamond", Georgia, "Times New Roman", serif;
 	font-style: normal;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
@@ -147,6 +153,21 @@ body {
 	font-size: var(--font-lg);
 	color: var(--color-text);
 	background-color: var(--color-bg);
+	// Faint triangle texture. Small triangles at four fixed rotations in a
+	// 28px tile — periodic, but neighbours point different ways. SVG because
+	// CSS gradients can't draw triangles this small without filling the cell.
+	background-image: url('/images/triangles-light.svg');
+	background-size: 28px 28px;
+	background-position: 0 0;
+	background-repeat: repeat;
+}
+
+html.dark-theme body {
+	background-image: url('/images/triangles-dark.svg');
+}
+
+html.dark-theme main {
+	background-image: linear-gradient(rgba(24, 25, 27, 0.6), rgba(24, 25, 27, 0.6));
 }
 
 // ========================================
@@ -238,6 +259,12 @@ main {
 	max-width: 70rem;
 	margin: var(--space-sm) auto;
 	padding: var(--space-lg);
+	// Translucent veil over the body's triangle texture: readable behind text,
+	// but the texture still shows through at ~25%. Painted as a background-image
+	// (a flat gradient) because the global reset inherits only background-color,
+	// so descendants don't restack and compound the opacity.
+	background-color: transparent;
+	background-image: linear-gradient(rgba(248, 253, 252, 0.6), rgba(248, 253, 252, 0.6));
 	// At least one screen tall, so a short page can push the copyright to the
 	// bottom; a long page grows past this and the copyright follows the content.
 	display: flex;
