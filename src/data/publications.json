@@ -64,7 +64,14 @@
     "conference": "ACM CHI",
     "conferenceLink": "https://chi2024.acm.org/",
     "year": 2024,
-    "link": "https://writing-assistant.github.io/"
+    "link": "https://writing-assistant.github.io/",
+    "presentations": [
+      {
+        "type": "pdf",
+        "label": "PDF",
+        "link": "/papers/lee_design_2024.pdf"
+      }
+    ]
   },
   {
     "title": "A Human-Centered Approach to Designing Effective Large Language Model (LLM) Based Tools for Writing Software Tutorials",
