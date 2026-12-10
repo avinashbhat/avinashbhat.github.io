@@ -435,6 +435,12 @@ section {
 				opacity: 1;
 				margin-top: var(--space-sm);
 			}
+
+			.pub-figure {
+				width: 138px;
+				opacity: 1;
+				margin-right: var(--space-md);
+			}
 		}
 	}
 
@@ -446,6 +452,12 @@ section {
 			max-height: 60rem;
 			opacity: 1;
 			margin-top: var(--space-sm);
+		}
+
+		.pub-figure {
+			width: 138px;
+			opacity: 1;
+			margin-right: var(--space-md);
 		}
 	}
 
@@ -485,6 +497,20 @@ section {
 .content-item-body {
 	flex: 1;
 	background-color: transparent !important;
+}
+
+// Only the publications list wraps its text in .content-item-text (to sit the
+// teaser thumbnail in a left column). Scope the row flex to that case so the
+// other shared lists (service, tools, news, essays) keep their normal layout.
+.content-item-body:has(> .content-item-text) {
+	display: flex;
+	align-items: flex-start;
+	gap: 0;
+}
+
+.content-item-text {
+	flex: 1;
+	min-width: 0;
 }
 
 .content-item-preview {
@@ -587,6 +613,30 @@ section {
 .pub-contribution {
 	color: var(--color-text-muted);
 	font-size: var(--font-md);
+}
+
+// Teaser thumbnail, a left column between the year and the text. Collapsed to
+// zero width by default; it slides open with the rest of the row's details, so
+// it only appears on hover/open. White card so the light-background paper
+// figures read as intentional in dark mode too.
+.pub-figure {
+	flex-shrink: 0;
+	width: 0;
+	opacity: 0;
+	overflow: hidden;
+	transition: width 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
+
+	img {
+		display: block;
+		width: 132px;
+		max-height: 88px;
+		object-fit: contain;
+		object-position: center;
+		background: #FFFFFF;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sm);
+		padding: 3px;
+	}
 }
 
 // Keycap. The unblurred 2px shadow is the skirt — the side wall of the key

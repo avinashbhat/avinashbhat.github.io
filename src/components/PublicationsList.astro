@@ -38,6 +38,12 @@ function getPresentationText(presentation: { type: string; label?: string }): st
           {publication.year}
         </div>
         <div class="content-item-body">
+          {publication.figure && (
+            <figure class="pub-figure">
+              <img src={publication.figure} alt={`Teaser figure from "${publication.title}"`} loading="lazy" />
+            </figure>
+          )}
+          <div class="content-item-text">
           <div class="content-item-preview">
             {publication.title}
           </div>
@@ -75,6 +81,7 @@ function getPresentationText(presentation: { type: string; label?: string }): st
                 <span class="pub-award">{award}</span>
               ))}
             </div>
+          </div>
           </div>
         </div>
       </li>
