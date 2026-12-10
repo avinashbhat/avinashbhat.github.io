@@ -5,14 +5,16 @@
     "conference": "ACM GROUP",
     "conferenceLink": "https://group.acm.org/conferences/group27/",
     "year": 2027,
-    "link": "https://arxiv.org/abs/2608.26232"
+    "link": "https://arxiv.org/abs/2608.26232",
+    "figure": "/images/teasers/bhat_second_eyes_2027.png"
   },
   {
     "title": "Look Before You Prompt, and After: Scaffolding Human-AI Collaboration in Software Tutorial Creation",
     "authors": "Avinash Bhat, Vy Bui, Jin L.C. Guo",
     "conference": "Preprint",
     "year": 2026,
-    "link": "https://arxiv.org/abs/2609.05563"
+    "link": "https://arxiv.org/abs/2609.05563",
+    "figure": "/images/teasers/bhat_look_2026.png"
   },
   {
     "title": "Malleable Interfaces for Reviewing Software Documentation",
@@ -48,7 +50,8 @@
         "type": "Long Talk",
         "link": "/papers/talk_bhat_who_2026.pdf"
       }
-    ]
+    ],
+    "figure": "/images/teasers/bhat_who_2026.png"
   },
   {
     "title": "Do LLMs Meet the Needs of Software Tutorial Writers? Opportunities and Design Implications",
@@ -56,7 +59,8 @@
     "conference": "ACM DIS",
     "conferenceLink": "https://dis.acm.org/2024/",
     "year": 2024,
-    "link": "/papers/bhat_do_2024.pdf"
+    "link": "/papers/bhat_do_2024.pdf",
+    "figure": "/images/teasers/bhat_do_2024.png"
   },
   {
     "title": "A Design Space for Intelligent and Interactive Writing Assistants",
@@ -71,7 +75,8 @@
         "label": "PDF",
         "link": "/papers/lee_design_2024.pdf"
       }
-    ]
+    ],
+    "figure": "/images/teasers/lee_design_2024.png"
   },
   {
     "title": "A Human-Centered Approach to Designing Effective Large Language Model (LLM) Based Tools for Writing Software Tutorials",
@@ -98,7 +103,8 @@
     "awards": [
       "Best Paper",
       "Methods Recognition"
-    ]
+    ],
+    "figure": "/images/teasers/gilmer_summit_2023.png"
   },
   {
     "title": "Approach Intelligent Writing Assistants Usability with Seven Stages of Action",
@@ -106,7 +112,8 @@
     "conference": "In2Writing",
     "conferenceLink": "https://in2writing.github.io/archive/2023/",
     "year": 2023,
-    "link": "/papers/bhat_approach_2023.pdf"
+    "link": "/papers/bhat_approach_2023.pdf",
+    "figure": "/images/teasers/bhat_approach_2023.png"
   },
   {
     "title": "Aspirations and Practice of Model Documentation: Moving the Needle with Nudging and Traceability",
