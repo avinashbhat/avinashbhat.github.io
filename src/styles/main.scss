@@ -62,8 +62,8 @@
 	--font-2xl: 1.41875rem; // 22.7px
 	--font-3xl: 1.9375rem;  // 31px
 
-	// Reading measure. Serif text tolerates a slightly longer line than sans.
-	--measure: 68ch;
+	// Reading measure. Slightly tighter for sans-serif's larger x-height.
+	--measure: 64ch;
 
 	// Profile photo width. Drives both the image and its grid track, so the
 	// track can't be sized by the image's intrinsic dimensions.
@@ -126,30 +126,30 @@ html.dark-theme {
 // Base Styles
 // ========================================
 
-// EB Garamond (SIL OFL), self-hosted so every platform gets the same face.
+// Source Sans 3 (SIL OFL), self-hosted so every platform gets the same face.
 @each $weight, $style in (400, normal), (400, italic), (500, normal), (600, normal), (600, italic) {
 	@font-face {
-		font-family: "EB Garamond";
-		src: url("/fonts/eb-garamond-latin-#{$weight}-#{$style}.woff2") format("woff2");
+		font-family: "Source Sans 3";
+		src: url("/fonts/source-sans-3-latin-#{$weight}-#{$style}.woff2") format("woff2");
 		font-weight: $weight;
 		font-style: $style;
 		font-display: swap;
 	}
 }
 
-// Root scale: every size and --space-* token is rem, so one shrink here reduces
-// both font size and spacing across the site. 87.5% = 14px base.
+// Root scale: every size and --space-* token is rem, so adjusting this scales
+// both font size and spacing proportionally across the site. 92% ≈ 14.7px base (~15.6px body).
 html {
-	font-size: 84%;
+	font-size: 92%;
 }
 
 body {
 	// One family across the whole site.
-	font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+	font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	font-style: normal;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
-	line-height: 1.5;
+	line-height: 1.55;
 	font-size: var(--font-lg);
 	color: var(--color-text);
 	background-color: var(--color-bg);
@@ -338,9 +338,9 @@ section {
 .page-title {
 	margin: 0 !important;
 	font-size: var(--font-3xl);
-	font-weight: 400;
+	font-weight: var(--font-weight-medium);
 	line-height: 1.15;
-	letter-spacing: -0.01em;
+	letter-spacing: -0.02em;
 	color: var(--color-text);
 }
 
@@ -472,6 +472,7 @@ section {
 	color: var(--color-text);
 	font-weight: var(--font-weight-medium);
 	font-size: var(--font-base);
+	font-variant-numeric: tabular-nums;
 	flex-shrink: 0;
 	background-color: transparent !important;
 }
